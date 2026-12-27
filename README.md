@@ -19,7 +19,7 @@ Device tree independente, em 64 bits, montada a partir do firmware oficial
 |---|---|
 | Partições, fstab, serviços, rádio, GPS, câmera, áudio, sensores, DRM | firmware oficial do A01 |
 | Firmware de modem, Wi-Fi e DSP | partições do próprio aparelho; nada é substituído |
-| Kernel 4.19 | [Axel37733](https://github.com/Axel37733/Axel37733-android_kernel_samsung_a01q_m01q_4.19) + `patches/kernel` |
+| Kernel 4.19 | [fork](https://github.com/zanfss0/Axel37733-android_kernel_samsung_a01q_m01q_4.19/tree/lineage-24.0) do kernel do [Axel37733](https://github.com/Axel37733/Axel37733-android_kernel_samsung_a01q_m01q_4.19), com touch Goodix, amplificadores e SELinux |
 | Adreno de 64 bits | TheMuppets (Xiaomi `mithorium`, mesmo SoC) |
 | Lista de HALs para o Android 17 | referência: trees `Mi439` e `mithorium-common` do LineageOS 24 |
 
@@ -30,13 +30,11 @@ Precisa de Linux, cerca de 300 GB livres e 32 GB de RAM (ou 16 GB + swap).
 ```bash
 mkdir lineage && cd lineage
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
-git clone <esta tree> device/samsung/a01q
+git clone -b lineage-24.0 https://github.com/zanfss0/android_device_samsung_a01q device/samsung/a01q
 
 mkdir -p .repo/local_manifests
 cp device/samsung/a01q/local_manifests/a01q.xml .repo/local_manifests/
 repo sync -c -j8
-
-device/samsung/a01q/tools/apply-kernel-patches.sh
 
 # Firmware oficial (zip do SamFw/Frija, AP_*.tar.md5 ou super.img)
 sudo apt install lz4 android-sdk-libsparse-utils e2fsprogs
@@ -48,8 +46,10 @@ brunch a01q
 
 Os arquivos da Samsung ficam em `vendor/samsung/a01q`. Não os publique.
 
-Se você já tinha aplicado os patches de uma versão anterior desta tree, volte o
-kernel ao original antes de rodar o `apply-kernel-patches.sh`.
+Se você já tinha baixado uma versão anterior desta tree, copie de novo o
+`local_manifests/a01q.xml` e rode
+`repo sync --force-sync --force-checkout kernel/samsung/a01q`. Isso descarta os
+patches aplicados à mão no kernel, que agora já vem com eles.
 
 ## Variações de hardware
 
