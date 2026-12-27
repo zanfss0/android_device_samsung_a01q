@@ -1,0 +1,2 @@
+# /sys/kernel/sdhci_msm: libera o cartao SD depois do eMMC
+type sysfs_a01q_sdhci, fs_type, sysfs_type;

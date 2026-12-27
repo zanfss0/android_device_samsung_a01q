@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Valores extraidos dos overlays de framework-res da stock (A015MUBS5CWI3) -->
+<resources>
+    <!-- Recorte da camera frontal -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -48 V 29.5 H 48 V 0 H 0 Z @dp</string>
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- Brilho automatico: sensor de luz (lux) e brilho do painel (0 a 255) -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>20</item>
+        <item>50</item>
+        <item>100</item>
+        <item>500</item>
+        <item>1500</item>
+        <item>3000</item>
+        <item>4999</item>
+        <item>5000</item>
+        <item>10000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>5</item>
+        <item>48</item>
+        <item>71</item>
+        <item>86</item>
+        <item>127</item>
+        <item>165</item>
+        <item>200</item>
+        <item>219</item>
+        <item>255</item>
+        <item>255</item>
+    </integer-array>
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+
+    <!-- Tela IPS: sem always-on; apaga por proximidade em chamadas -->
+    <bool name="config_setColorTransformAccelerated">true</bool>
+    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+
+    <bool name="config_enableWifiDisplay">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- Dois chips, trocaveis sem reiniciar -->
+    <integer name="config_num_physical_slots">2</integer>
+    <bool name="config_hotswapCapable">true</bool>
+</resources>

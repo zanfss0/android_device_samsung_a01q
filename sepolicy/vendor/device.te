@@ -1,0 +1,2 @@
+# Particoes efs e sec_efs
+type efs_block_device, dev_type;

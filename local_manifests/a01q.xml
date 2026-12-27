@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LineageOS 24.0 para o Galaxy A01. Copie para .repo/local_manifests/a01q.xml -->
+<manifest>
+  <!-- Kernel 4.19 com o device tree do a01q; tools/apply-kernel-patches.sh completa -->
+  <project path="kernel/samsung/a01q" name="Axel37733/Axel37733-android_kernel_samsung_a01q_m01q_4.19" remote="github" revision="a044d767333b2213e92278b90fe234d8635ab593" upstream="lineage-24" clone-depth="1" />
+
+  <!-- Driver Adreno 505 de 64 bits, usado so pelo tools/setup-vendor.sh -->
+  <project path="vendor/xiaomi/mithorium-common" name="TheMuppets/proprietary_vendor_xiaomi_mithorium-common" remote="github" revision="e264bd19f6158e9882efa1d7afe28e34bfd8ee4d" upstream="lineage-23.2" clone-depth="1" />
+</manifest>

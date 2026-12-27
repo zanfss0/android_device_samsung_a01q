@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Teclas laterais e detector de capa
+key 102   HOME              WAKE
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP

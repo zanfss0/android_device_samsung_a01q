@@ -1,0 +1,25 @@
+diff --git a/arch/arm64/configs/vendor/a01q.config b/arch/arm64/configs/vendor/a01q.config
+index 2fc4435ad..758e5c4e7 100644
+--- a/arch/arm64/configs/vendor/a01q.config
++++ b/arch/arm64/configs/vendor/a01q.config
+@@ -10,3 +10,20 @@ CONFIG_INPUT_TOUCHSCREEN=y
+ CONFIG_TOUCHSCREEN_FTS=y
+ CONFIG_PRONTO_WLAN=y
+ CONFIG_ION_FORCE_DMA_SYNC=y
++
++# O A01 usa boot header v2: a DTB vai separada no boot.img, nao colada no kernel
++# CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE is not set
++
++# Touchscreens da familia Xiaomi: o FT5446_MI439 casa com o mesmo compatible do
++# painel do A01 ("focaltech,ft5446") e disputaria o dispositivo com o driver FTS
++# CONFIG_TOUCHSCREEN_FT5446_MI439 is not set
++# CONFIG_TOUCHSCREEN_FT8006S_MI439 is not set
++# CONFIG_TOUCHSCREEN_GOODIX_GT1X_MI439 is not set
++# CONFIG_TOUCHSCREEN_ITK9881H_MI439 is not set
++# CONFIG_TOUCHSCREEN_NT36525B_MI439 is not set
++# CONFIG_TOUCHSCREEN_SYSCTL_MI439 is not set
++# CONFIG_TOUCHSCREEN_SYSCTL_MI8937 is not set
++# CONFIG_TOUCHSCREEN_GEN_VKEYS is not set
++
++CONFIG_LOCALVERSION="-a01q"
++# CONFIG_LOCALVERSION_AUTO is not set

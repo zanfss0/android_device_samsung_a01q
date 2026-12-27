@@ -1,0 +1,1 @@
+genfscon sysfs /kernel/sdhci_msm    u:object_r:sysfs_a01q_sdhci:s0

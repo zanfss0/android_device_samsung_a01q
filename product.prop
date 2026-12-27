@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# O Android 17 recusa programas BPF em kernels antigos; o 4.19 usado aqui traz
+# os backports de BPF, entao anunciamos uma versao aceita (igual ao Mi439).
+ro.bpf.kver_override=5.10.239

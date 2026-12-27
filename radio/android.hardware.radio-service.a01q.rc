@@ -1,0 +1,4 @@
+service vendor.radio-a01q /vendor/bin/hw/android.hardware.radio-service.a01q
+    class hal
+    user nobody
+    group system

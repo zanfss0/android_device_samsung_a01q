@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Altura do recorte: 29,5 dp a 320 dpi -->
+    <dimen name="status_bar_height_portrait">59px</dimen>
+</resources>

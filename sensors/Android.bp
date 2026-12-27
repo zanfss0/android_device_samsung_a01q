@@ -1,0 +1,25 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// O HAL de sensores da Samsung (sensors.ssc.so) so existe em 32 bits, e o
+// android.hardware.sensors@1.0-service do AOSP e compilado em 64 bits.
+cc_binary {
+    name: "android.hardware.sensors@1.0-service.a01q",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.sensors@1.0-service.a01q.rc"],
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["service.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}

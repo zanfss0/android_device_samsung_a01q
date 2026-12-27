@@ -1,0 +1,14 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
+
+install_symlink {
+    name: "firmware_wlan_prima_grippower.info_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/prima/grippower.info",
+    symlink_target: "/vendor/etc/wifi/grippower.info",
+}

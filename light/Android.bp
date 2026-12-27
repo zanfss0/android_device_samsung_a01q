@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// HAL proprio em vez do de hardware/samsung: aquele repositorio define modulos
+// com os mesmos nomes dos blobs de radio do A01 e quebraria o build.
+cc_binary {
+    name: "android.hardware.light-service.a01q",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.light-service.a01q.rc"],
+    vintf_fragments: ["android.hardware.light-service.a01q.xml"],
+    vendor: true,
+    srcs: ["service.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "android.hardware.light-V2-ndk",
+        "libbase",
+        "libbinder_ndk",
+    ],
+}
