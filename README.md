@@ -1,31 +1,31 @@
-# Galaxy A01 (SM-A015M/DS, `a01q`): LineageOS 24.0 / Android 17
+# LineageOS 24.0 (Android 17) for the Samsung Galaxy A01 (`a01q`)
 
-Device tree independente, em 64 bits, montada a partir do firmware oficial
-`A015MUBS5CWI3` (Android 12, patch de 2023-08-01).
+Standalone 64-bit device tree for the **SM-A015M / SM-A015M/DS**, built from the
+official firmware `A015MUBS5CWI3` (Android 12, 2023-08-01 security patch).
 
-> **Estado: experimental.** Nenhuma ROM foi compilada nem ligada em um aparelho
-> com esta tree ainda. O que foi conferido está em [Verificações](#verificações).
+> **Status: experimental.** No ROM has been built or booted on a device with
+> this tree yet. See [Verification](#verification) for what has been checked.
 
 | | |
 |---|---|
-| SoC | Snapdragon 439 (SDM439, plataforma `msm8937`), Adreno 505 |
-| RAM / armazenamento | 2 GB / 32 GB |
-| Tela | 5,7", 720×1520, 320 dpi |
-| Kernel | 4.19 de 64 bits (a stock usa 4.9, também arm64, com sistema de 32 bits) |
+| SoC | Snapdragon 439 (SDM439, `msm8937` platform), Adreno 505 |
+| RAM / storage | 2 GB / 32 GB |
+| Display | 5.7", 720×1520, 320 dpi |
+| Kernel | 64-bit 4.19 (stock uses 4.9, also arm64, with a 32-bit userspace) |
 
-## De onde vem cada parte
+## Where each part comes from
 
-| Parte | Origem |
+| Part | Source |
 |---|---|
-| Partições, fstab, serviços, rádio, GPS, câmera, áudio, sensores, DRM | firmware oficial do A01 |
-| Firmware de modem, Wi-Fi e DSP | partições do próprio aparelho; nada é substituído |
-| Kernel 4.19 | [fork](https://github.com/zanfss0/Axel37733-android_kernel_samsung_a01q_m01q_4.19/tree/lineage-24.0) do kernel do [Axel37733](https://github.com/Axel37733/Axel37733-android_kernel_samsung_a01q_m01q_4.19), com touch Goodix, amplificadores e SELinux |
-| Adreno de 64 bits | TheMuppets (Xiaomi `mithorium`, mesmo SoC) |
-| Lista de HALs para o Android 17 | referência: trees `Mi439` e `mithorium-common` do LineageOS 24 |
+| Partitions, fstab, services, radio, GPS, camera, audio, sensors, DRM | Official A01 firmware |
+| Modem, Wi-Fi and DSP firmware | The device's own partitions; nothing is replaced |
+| 4.19 kernel | [Fork](https://github.com/zanfss0/Axel37733-android_kernel_samsung_a01q_m01q_4.19/tree/lineage-24.0) of the [Axel37733](https://github.com/Axel37733/Axel37733-android_kernel_samsung_a01q_m01q_4.19) kernel, with Goodix touch, speaker amplifiers and SELinux changes |
+| 64-bit Adreno driver | TheMuppets (Xiaomi `mithorium`, same SoC) |
+| HAL list for Android 17 | Based on the LineageOS 24 `Mi439` and `mithorium-common` trees |
 
-## Compilar
+## Building
 
-Precisa de Linux, cerca de 300 GB livres e 32 GB de RAM (ou 16 GB + swap).
+You need Linux, about 300 GB of free space and 32 GB of RAM (or 16 GB plus swap).
 
 ```bash
 mkdir lineage && cd lineage
@@ -36,105 +36,116 @@ mkdir -p .repo/local_manifests
 cp device/samsung/a01q/local_manifests/a01q.xml .repo/local_manifests/
 repo sync -c -j8
 
-# Firmware oficial (zip do SamFw/Frija, AP_*.tar.md5 ou super.img)
+# Official firmware (SamFw/Frija zip, AP_*.tar.md5 or super.img)
 sudo apt install lz4 android-sdk-libsparse-utils e2fsprogs
-cd device/samsung/a01q && ./tools/setup-vendor.sh /caminho/do/firmware.zip && cd -
+cd device/samsung/a01q && ./tools/setup-vendor.sh /path/to/firmware.zip && cd -
 
 source build/envsetup.sh
 brunch a01q
 ```
 
-Os arquivos da Samsung ficam em `vendor/samsung/a01q`. Não os publique.
+Samsung's files are extracted to `vendor/samsung/a01q`. Do not publish them.
 
-Se você já tinha baixado uma versão anterior desta tree, copie de novo o
-`local_manifests/a01q.xml` e rode
-`repo sync --force-sync --force-checkout kernel/samsung/a01q`. Isso descarta os
-patches aplicados à mão no kernel, que agora já vem com eles.
+If you synced an earlier version of this tree, copy `local_manifests/a01q.xml`
+again and run `repo sync --force-sync --force-checkout kernel/samsung/a01q`.
+This discards patches applied to the kernel by hand; the fork already has them.
 
-## Variações de hardware
+## Hardware variants
 
-O A01 saiu com peças diferentes conforme o lote. O kernel descobre sozinho qual
-é a sua; não há opção de compilação.
+The A01 shipped with different parts depending on the batch. The kernel detects
+which ones are present, so there is no build option to set.
 
-| Peça | Variantes | Como é escolhida |
+| Part | Variants | How it is selected |
 |---|---|---|
-| Touch | FocalTech FT5446, Goodix GT1151Q | os dois drivers entram; o que não acha o chip libera os pinos |
-| Alto-falante | amplificador analógico, Awinic AW8864, FourSemi FS16xx, NXP TFA98xx | resposta no I2C; `init.a01q.audio.sh` passa as rotas certas ao HAL |
+| Touch | FocalTech FT5446, Goodix GT1151Q | Both drivers are built in; the one that does not find its chip releases the pins |
+| Speaker | Analog amplifier, Awinic AW8864, FourSemi FS16xx, NXP TFA98xx | Whichever answers on I2C; `init.a01q.audio.sh` gives the HAL the matching routes |
 
-Para ver qual amplificador foi encontrado:
+To see which amplifier was found:
 
 ```bash
-adb shell cat /sys/module/a01q_smartpa/parameters/type   # analog, aw, fs ou tfa
+adb shell cat /sys/module/a01q_smartpa/parameters/type   # analog, aw, fs or tfa
 ```
 
-## Antes de instalar
+## Before installing
 
-1. Desbloquear o bootloader **apaga tudo** e queima o Knox em definitivo.
-2. Faça backup de `efs`, `sec_efs`, `modemst1`, `modemst2`, `fsg` e `persist`.
-   Eles guardam o IMEI e a calibração. Não envie esses arquivos a ninguém.
-3. Deixe o firmware oficial completo e o Odin prontos para voltar atrás.
-4. Atualize antes para o firmware `A015MUBS5CWI3`: modem e DSP são os dele.
+1. Unlocking the bootloader **erases everything** and permanently trips Knox.
+2. Back up `efs`, `sec_efs`, `modemst1`, `modemst2`, `fsg` and `persist`. They
+   hold the IMEI and calibration data. Never share these files.
+3. Keep the full official firmware and Odin ready so you can go back.
+4. Update to firmware `A015MUBS5CWI3` first: the modem and DSP come from it.
 
-Primeira instalação: grave `recovery.img` e `vbmeta.img` pelo Odin, entre no
-recovery, formate os dados e use `adb sideload` com o zip.
+For the first install, flash `recovery.img` and `vbmeta.img` with Odin, boot into
+recovery, format data and install the zip with `adb sideload`.
 
-## Limitações conhecidas
+An [OrangeFox recovery tree](https://github.com/zanfss0/android_device_samsung_a01q-orangefox)
+for this phone is also available. It has not been tested on a device either.
 
-- **Amplificadores AW8864, FS16xx e TFA98xx:** os drivers foram portados do
-  kernel oficial 4.9 para o 4.19 e compilam, mas ainda não tocaram em um
-  aparelho. A leitura de corrente e tensão do alto-falante (VI feedback) não foi
-  portada. Comece os testes com volume baixo.
-- **VoLTE, VoWiFi e videochamada:** não há; o IMS da Samsung depende do sistema
-  original. Onde a operadora desligou 2G/3G, isso significa ficar sem chamadas.
-- **SELinux em Enforcing** desde a primeira inicialização. As regras vieram da
-  comparação com a política oficial, sem teste no aparelho; se algo falhar, veja
-  [Diagnóstico](#diagnóstico).
-- **Sem HAL térmico nem LiveDisplay.** O `thermal-engine` da stock continua
-  controlando a temperatura.
-- O kernel (38 MB descompactado) passa por cima dos endereços de ramdisk e DTB
-  do cabeçalho do boot. O da stock (34 MB) também passa, e o bootloader lida
-  com isso; se a tela travar no logo, comece por aqui.
-- Os consumos por frequência em `power_profile.xml` são estimativas.
+## Known limitations
 
-## Diagnóstico
+- **AW8864, FS16xx and TFA98xx amplifiers:** the drivers were ported from the
+  official 4.9 kernel to 4.19 and they compile, but they have not played audio on
+  a device. Speaker current/voltage sensing (VI feedback) was not ported. Start
+  testing at low volume.
+- **No VoLTE, VoWiFi or video calls:** Samsung's IMS depends on the stock system.
+  Where the carrier has shut down 2G/3G, this means no calls at all.
+- **SELinux is enforcing** from the first boot. The rules come from a comparison
+  with the official policy and are untested on a device. If something fails, see
+  [Troubleshooting](#troubleshooting).
+- **No thermal HAL or LiveDisplay.** The stock `thermal-engine` still manages
+  temperature.
+- Per-frequency power figures in `power_profile.xml` are estimates.
+
+## Troubleshooting
 
 ```bash
 adb logcat -b all > logcat.txt
 adb shell dmesg > dmesg.txt
-adb shell "cat /sys/fs/pstore/*" > pstore.txt   # no recovery, depois de um travamento
+adb shell "cat /sys/fs/pstore/*" > pstore.txt   # from recovery, after a crash
 ```
 
-Apague número de série, IMEI e números de telefone antes de compartilhar.
+Remove serial numbers, IMEIs and phone numbers before sharing logs.
 
-Bloqueios do SELinux aparecem como `avc: denied`:
+SELinux denials show up as `avc: denied`:
 
 ```bash
 adb logcat -b all -d | grep "avc: *denied"
 adb shell dmesg | grep "avc: *denied"
 ```
 
-Para separar um problema de SELinux de outro qualquer, numa build `userdebug`,
-use `adb root && adb shell setenforce 0` e repita o teste. Se o aparelho nem
-liga, acrescente temporariamente ao `BoardConfig.mk`:
+To tell an SELinux problem from any other, use a `userdebug` build, run
+`adb root && adb shell setenforce 0` and repeat the test. If the phone does not
+boot at all, temporarily add this to `BoardConfig.mk`:
 
 ```make
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 ```
 
-## Verificações
+## Verification
 
-Feitas:
+Done:
 
-- kernel compilado por inteiro com os dois touches e os três amplificadores;
-- sepolicy compilada com a política do LineageOS 24, em `user` e `userdebug`,
-  com todos os `neverallow` ligados;
-- cada serviço da tree cai em um domínio próprio, e os caminhos e propriedades
-  citados nos blobs foram comparados com a política oficial;
-- os 9 overlays do DTBO oficial aplicam sobre o DTB novo;
-- `setup-vendor.sh` executado com o firmware oficial;
-- símbolos dos blobs conferidos contra as bibliotecas do Android 17;
-- código C++ da tree (rádio, sensores, luzes) compila contra os headers do
-  Android 17;
-- nomes de módulos comparados com os repositórios usados no build.
+- full kernel build with both touch drivers and all three smart amplifiers;
+- kernel size checked against the load addresses hard-coded in the stock
+  bootloader: it does not overlap the DTB or the ramdisk;
+- sepolicy built with the LineageOS 24 policy, for `user` and `userdebug`, with
+  every `neverallow` rule enabled;
+- each service in the tree gets its own domain, and paths and properties used by
+  the blobs were compared with the official policy;
+- all 9 overlays in the official DTBO apply on top of the new DTB;
+- `setup-vendor.sh` run against the official firmware;
+- blob symbols checked against the Android 17 libraries;
+- the tree's C++ code (radio, sensors, lights) compiles against the Android 17
+  headers;
+- module names compared with the repositories used in the build.
 
-Pendentes: build completo da ROM, primeira inicialização e teste de cada função no aparelho.
+Pending: a full ROM build, the first boot and testing every feature on a device.
+
+## Credits
+
+- [Axel37733](https://github.com/Axel37733) for the 4.19 kernel port
+- LineageOS, including the `Mi439` and `mithorium-common` trees
+- TheMuppets for the 64-bit Adreno driver
+
+---
+
+Made with **Anthropic Claude Opus 5.6**.
