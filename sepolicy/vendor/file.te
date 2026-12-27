@@ -1,2 +1,11 @@
 # /sys/kernel/sdhci_msm: libera o cartao SD depois do eMMC
 type sysfs_a01q_sdhci, fs_type, sysfs_type;
+
+# /sys/module/a01q_smartpa/parameters/type: amplificador de audio encontrado
+type sysfs_a01q_smartpa, fs_type, sysfs_type;
+
+# Calibracao de camera dupla gravada de fabrica em persist
+type hq_dual_cali_file, file_type, vendor_persist_type;
+
+# /data/vendor/log: registros do RIL
+type vendor_samsung_log_file, file_type, data_file_type;

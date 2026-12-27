@@ -1,0 +1,4 @@
+allow hal_gnss_qti location_data_file:dir rw_dir_perms;
+allow hal_gnss_qti location_data_file:file create_file_perms;
+
+get_prop(hal_gnss_qti, xtra_control_prop)

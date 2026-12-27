@@ -1,3 +1,4 @@
 # MAC do Wi-Fi em /mnt/vendor/efs/wifi/.mac.info
-allow wcnss_service efs_file:dir search;
-allow wcnss_service efs_file:file r_file_perms;
+allow wcnss_service mnt_vendor_file:dir search;
+allow wcnss_service { efs_file wifi_efs_file }:dir search;
+allow wcnss_service { efs_file wifi_efs_file }:file r_file_perms;

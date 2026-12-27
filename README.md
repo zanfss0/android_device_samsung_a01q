@@ -11,7 +11,7 @@ Device tree independente, em 64 bits, montada a partir do firmware oficial
 | SoC | Snapdragon 439 (SDM439, plataforma `msm8937`), Adreno 505 |
 | RAM / armazenamento | 2 GB / 32 GB |
 | Tela | 5,7", 720×1520, 320 dpi |
-| Kernel | 4.19 (a stock usa 4.9 de 32 bits) |
+| Kernel | 4.19 de 64 bits (a stock usa 4.9, também arm64, com sistema de 32 bits) |
 
 ## De onde vem cada parte
 
@@ -48,13 +48,23 @@ brunch a01q
 
 Os arquivos da Samsung ficam em `vendor/samsung/a01q`. Não os publique.
 
-### Tela sem toque
+Se você já tinha aplicado os patches de uma versão anterior desta tree, volte o
+kernel ao original antes de rodar o `apply-kernel-patches.sh`.
 
-O A01 saiu com mais de um painel. O padrão é FocalTech; se o toque não
-funcionar, compile de novo com o driver Goodix:
+## Variações de hardware
+
+O A01 saiu com peças diferentes conforme o lote. O kernel descobre sozinho qual
+é a sua; não há opção de compilação.
+
+| Peça | Variantes | Como é escolhida |
+|---|---|---|
+| Touch | FocalTech FT5446, Goodix GT1151Q | os dois drivers entram; o que não acha o chip libera os pinos |
+| Alto-falante | amplificador analógico, Awinic AW8864, FourSemi FS16xx, NXP TFA98xx | resposta no I2C; `init.a01q.audio.sh` passa as rotas certas ao HAL |
+
+Para ver qual amplificador foi encontrado:
 
 ```bash
-export A01Q_TOUCH_GOODIX=true
+adb shell cat /sys/module/a01q_smartpa/parameters/type   # analog, aw, fs ou tfa
 ```
 
 ## Antes de instalar
@@ -70,13 +80,15 @@ recovery, formate os dados e use `adb sideload` com o zip.
 
 ## Limitações conhecidas
 
-- **Alto-falante:** o kernel 4.19 não tem os drivers dos amplificadores
-  `aw8864`, `fs16xx` e `tfa98xx`. Unidades que usam um deles podem ficar sem
-  som no alto-falante.
+- **Amplificadores AW8864, FS16xx e TFA98xx:** os drivers foram portados do
+  kernel oficial 4.9 para o 4.19 e compilam, mas ainda não tocaram em um
+  aparelho. A leitura de corrente e tensão do alto-falante (VI feedback) não foi
+  portada. Comece os testes com volume baixo.
 - **VoLTE, VoWiFi e videochamada:** não há; o IMS da Samsung depende do sistema
   original. Onde a operadora desligou 2G/3G, isso significa ficar sem chamadas.
-- **SELinux permissivo** na primeira fase. Depois de tratar os denials, remova
-  `androidboot.selinux=permissive` do `BoardConfig.mk`.
+- **SELinux em Enforcing** desde a primeira inicialização. As regras vieram da
+  comparação com a política oficial, sem teste no aparelho; se algo falhar, veja
+  [Diagnóstico](#diagnóstico).
 - **Sem HAL térmico nem LiveDisplay.** O `thermal-engine` da stock continua
   controlando a temperatura.
 - O kernel (38 MB descompactado) passa por cima dos endereços de ramdisk e DTB
@@ -94,11 +106,30 @@ adb shell "cat /sys/fs/pstore/*" > pstore.txt   # no recovery, depois de um trav
 
 Apague número de série, IMEI e números de telefone antes de compartilhar.
 
+Bloqueios do SELinux aparecem como `avc: denied`:
+
+```bash
+adb logcat -b all -d | grep "avc: *denied"
+adb shell dmesg | grep "avc: *denied"
+```
+
+Para separar um problema de SELinux de outro qualquer, numa build `userdebug`,
+use `adb root && adb shell setenforce 0` e repita o teste. Se o aparelho nem
+liga, acrescente temporariamente ao `BoardConfig.mk`:
+
+```make
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+```
+
 ## Verificações
 
 Feitas:
 
-- kernel compilado por inteiro nas variantes FocalTech e Goodix;
+- kernel compilado por inteiro com os dois touches e os três amplificadores;
+- sepolicy compilada com a política do LineageOS 24, em `user` e `userdebug`,
+  com todos os `neverallow` ligados;
+- cada serviço da tree cai em um domínio próprio, e os caminhos e propriedades
+  citados nos blobs foram comparados com a política oficial;
 - os 9 overlays do DTBO oficial aplicam sobre o DTB novo;
 - `setup-vendor.sh` executado com o firmware oficial;
 - símbolos dos blobs conferidos contra as bibliotecas do Android 17;
@@ -106,5 +137,4 @@ Feitas:
   Android 17;
 - nomes de módulos comparados com os repositórios usados no build.
 
-Pendentes: build completo da ROM, sepolicy no compilador, primeira inicialização
-e teste de cada função no aparelho.
+Pendentes: build completo da ROM, primeira inicialização e teste de cada função no aparelho.

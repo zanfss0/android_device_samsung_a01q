@@ -46,6 +46,12 @@ prebuilt_etc {
 }
 
 sh_binary {
+    name: "init.a01q.audio.sh",
+    src: "bin/init.a01q.audio.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.a01q.post_boot.sh",
     src: "bin/init.a01q.post_boot.sh",
     vendor: true,

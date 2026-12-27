@@ -1,0 +1,8 @@
+# Camera
+persist.vendor.cam.             u:object_r:camera_prop:s0
+persist.vendor.camera.          u:object_r:camera_prop:s0
+vendor.camera.                  u:object_r:camera_prop:s0
+
+# RIL
+persist.vendor.members.         u:object_r:vendor_radio_prop:s0
+ro.vendor.multisim.             u:object_r:vendor_radio_prop:s0

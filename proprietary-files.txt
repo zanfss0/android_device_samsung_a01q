@@ -165,8 +165,16 @@ vendor/lib/libaudcal.so
 
 # Audio - rotas e calibracao
 vendor/etc/mixer_paths_sdm439_pm8953.xml
+vendor/etc/mixer_paths_sdm439_pm8953_aw.xml
+vendor/etc/mixer_paths_sdm439_pm8953_fs.xml
+vendor/etc/mixer_paths_sdm439_pm8953_tfa.xml
 vendor/etc/sound_trigger_mixer_paths.xml
 vendor/etc/sound_trigger_platform_info.xml
+
+# Audio - ajuste dos amplificadores do alto-falante (Awinic, FourSemi, NXP)
+vendor/firmware/aw8864_cfg.bin
+vendor/firmware/fs16xx_mono.fsm
+vendor/firmware/tfa98xx.cnt
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti

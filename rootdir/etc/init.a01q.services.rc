@@ -85,6 +85,10 @@ service vendor.sensors.qti /vendor/bin/sensors.qti
     group system
     disabled
 
+# So depois do acerto de permissoes em persist
+on property:init.svc.vendor.sensors_sh=stopped
+    start vendor.sensors.qti
+
 # Temperatura
 service thermal-engine /vendor/bin/thermal-engine
     class main
@@ -148,6 +152,16 @@ service vendor.drm-widevine-hal-1-3 /vendor/bin/hw/android.hardware.drm@1.3-serv
     group media mediadrm drmrpc system
     ioprio rt 4
     task_profiles ProcessCapacityHigh
+
+# Mixer conforme o amplificador do alto-falante; termina antes do HAL de audio
+service vendor.audio_sh /vendor/bin/init.a01q.audio.sh
+    user system
+    group system
+    disabled
+    oneshot
+
+on early-boot
+    exec_start vendor.audio_sh
 
 # O HAL de audio precisa dos grupos usados pelos blobs de calibracao (ACDB)
 service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service

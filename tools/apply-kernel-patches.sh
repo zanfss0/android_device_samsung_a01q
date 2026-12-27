@@ -15,8 +15,13 @@ for patch in "$DEVICE_DIR"/patches/kernel/*.patch; do
     name=$(basename "$patch")
     if git -C "$KERNEL" apply --reverse --check "$patch" 2> /dev/null; then
         echo "ja aplicado: $name"
-    else
-        git -C "$KERNEL" apply "$patch"
+    elif git -C "$KERNEL" apply --whitespace=nowarn "$patch"; then
         echo "aplicado:    $name"
+    else
+        echo "falhou:      $name" >&2
+        echo "O kernel foi alterado ou tem patches de uma versao anterior desta tree." >&2
+        echo "Volte ao original (repo sync --force-checkout kernel/samsung/a01q, ou" >&2
+        echo "git checkout . && git clean -fd) e rode de novo." >&2
+        exit 1
     fi
 done

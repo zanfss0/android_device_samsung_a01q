@@ -1,0 +1,42 @@
+# Particoes efs (/mnt/vendor/efs) e sec_efs (/efs).
+#
+# Os arquivos dessas particoes ja vem de fabrica com o rotulo da Samsung gravado
+# neles. Declarar os mesmos nomes mantem esses rotulos validos: sem isso o
+# kernel trataria IMEI e MAC como "unlabeled" e negaria o acesso. Nenhum
+# restorecon e feito aqui, para nao gravar nada nessas particoes.
+attribute samsung_efs_type;
+
+type app_efs_file, file_type, samsung_efs_type;
+type battery_efs_file, file_type, samsung_efs_type;
+type bin_nv_data_efs_file, file_type, samsung_efs_type;
+type camera_efs_file, file_type, samsung_efs_type;
+type carrier_efs_file, file_type, samsung_efs_type;
+type cpk_efs_file, file_type, samsung_efs_type;
+type drm_efs_file, file_type, samsung_efs_type;
+type dsms_efs_file, file_type, samsung_efs_type;
+type gatekeeper_efs_file, file_type, samsung_efs_type;
+type imei_efs_file, file_type, samsung_efs_type;
+type iss_efs_file, file_type, samsung_efs_type;
+type knoxai_efs_file, file_type, samsung_efs_type;
+type kpm_efs_file, file_type, samsung_efs_type;
+type mb_po_efs_file, file_type, samsung_efs_type;
+type nfc_efs_file, file_type, samsung_efs_type;
+type nv_core_efs_file, file_type, samsung_efs_type;
+type otadm_efs_file, file_type, samsung_efs_type;
+type pdp_efs_file, file_type, samsung_efs_type;
+type pfw_efs_file, file_type, samsung_efs_type;
+type prov_efs_file, file_type, samsung_efs_type;
+type retailmode_efs_file, file_type, samsung_efs_type;
+type sec_efs_file, file_type, samsung_efs_type;
+type sec_poc_file, file_type, samsung_efs_type;
+type snap_efs_file, file_type, samsung_efs_type;
+type snapsec_efs_file, file_type, samsung_efs_type;
+type ssm_efs_file, file_type, samsung_efs_type;
+type taas_efs_file, file_type, samsung_efs_type;
+type tee_efs_file, file_type, samsung_efs_type;
+type vaultkeeper_efs_file, file_type, samsung_efs_type;
+type wifi_efs_file, file_type, samsung_efs_type;
+
+# init.a01q.radio.rc e init.qcom.rc: mkdir, copy, chown e chmod
+allow vendor_init { efs_file bluetooth_efs_file samsung_efs_type }:dir { getattr search open read setattr };
+allow vendor_init { efs_file bluetooth_efs_file samsung_efs_type }:file { getattr setattr };

@@ -58,9 +58,6 @@ BOARD_KERNEL_CMDLINE := \
     printk.devkmsg=on \
     loop.max_part=7
 
-# Primeira subida: SELinux permissivo. Remova depois de tratar os denials.
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
-
 # Kernel 4.19
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/samsung/a01q
@@ -78,11 +75,6 @@ TARGET_KERNEL_CONFIG := \
     vendor/xiaomi/sdm439/mi439.config \
     vendor/feature/lineageos.config \
     vendor/a01q.config
-
-# Touch Goodix (parte das unidades): export A01Q_TOUCH_GOODIX=true antes do build
-ifeq ($(A01Q_TOUCH_GOODIX),true)
-TARGET_KERNEL_CONFIG += vendor/a01q-goodix.config
-endif
 
 # DTB do kernel novo + DTBO original da Samsung
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true

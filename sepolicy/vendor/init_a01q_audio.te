@@ -1,0 +1,9 @@
+# init.a01q.audio.sh: escolhe o mixer conforme o amplificador do alto-falante
+type init_a01q_audio, domain;
+type init_a01q_audio_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(init_a01q_audio)
+
+allow init_a01q_audio vendor_shell_exec:file rx_file_perms;
+allow init_a01q_audio vendor_toolbox_exec:file rx_file_perms;
+r_dir_file(init_a01q_audio, sysfs_a01q_smartpa)
+set_prop(init_a01q_audio, vendor_audio_prop)

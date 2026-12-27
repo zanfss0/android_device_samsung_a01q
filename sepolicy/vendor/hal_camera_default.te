@@ -1,0 +1,18 @@
+# HAL da stock (camera.msm8937.so) dentro do provider
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+allow hal_camera_default self:process execmem;
+r_dir_file(hal_camera_default, sysfs_kgsl)
+
+allow hal_camera_default mnt_vendor_file:dir search;
+allow hal_camera_default hq_dual_cali_file:file r_file_perms;
+
+allow hal_camera_default vendor_camera_data_file:dir create_dir_perms;
+allow hal_camera_default vendor_camera_data_file:sock_file create_file_perms;
+
+# Giroscopio, pela libsensorndkbridge
+allow hal_camera_default fwk_sensor_hwservice:hwservice_manager find;
+binder_call(hal_camera_default, system_server)
+
+get_prop(hal_camera_default, bootanim_system_prop)
+set_prop(hal_camera_default, camera_prop)

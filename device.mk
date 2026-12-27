@@ -246,6 +246,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
+    init.a01q.audio.sh \
     init.a01q.post_boot.sh \
     init.a01q.radio.rc \
     init.a01q.sensors.sh \

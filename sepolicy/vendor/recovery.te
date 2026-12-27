@@ -1,0 +1,5 @@
+# Brilho da tela no recovery
+recovery_only(`
+    allow recovery sysfs_graphics:dir r_dir_perms;
+    allow recovery sysfs_graphics:file rw_file_perms;
+')
