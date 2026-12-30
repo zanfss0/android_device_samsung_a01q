@@ -4,7 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Gera vendor/samsung/a01q a partir de duas fontes:
-#   1. o firmware oficial SM-A015M (zip do SamFw/Frija, AP*.tar.md5 ou super.img)
+#   1. o firmware oficial SM-A015M (zip do SamFw/Frija, AP*.tar.md5 ou super.img);
+#      a mesma ROM serve para os outros modelos do A01 e do M01, nao use o deles
 #   2. o Adreno de 64 bits, de TheMuppets (mesmo SDM439)
 #
 # Uso, com a arvore do LineageOS ja sincronizada:
@@ -16,7 +17,7 @@
 #
 set -euo pipefail
 
-[ $# -eq 1 ] || { sed -n '6,17p' "$0"; exit 1; }
+[ $# -eq 1 ] || { sed -n '6,18p' "$0"; exit 1; }
 
 DEVICE_DIR=$(cd "$(dirname "$0")/.." && pwd)
 ANDROID_ROOT=$(cd "$DEVICE_DIR/../../.." && pwd)

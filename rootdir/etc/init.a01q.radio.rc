@@ -17,6 +17,11 @@ on post-fs-data
     mkdir /data/vendor/log 0771 radio log
     exec_start vendor.network_config
 
+# Modelos de um chip: o sim_config le a quantidade no factory.prop do aparelho
+on zygote-start && property:ro.vendor.multisim.simslotcount=1
+    stop ril-daemon1
+    setprop persist.radio.multisim.config ss
+
 service vendor.sim_config /vendor/bin/secril_config_svc SimConfig
     user radio
     group radio system

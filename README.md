@@ -1,16 +1,47 @@
-# LineageOS 24.0 (Android 17) for the Samsung Galaxy A01 (`a01q`)
+# LineageOS 24.0 (Android 17) for the Samsung Galaxy A01 (`a01q`) and M01 (`m01q`)
 
-Standalone 64-bit device tree for the **SM-A015M / SM-A015M/DS**, built from the
-official firmware `A015MUBS5CWI3` (Android 12, 2023-08-01 security patch).
+Standalone 64-bit device tree, built from the official SM-A015M firmware
+`A015MUBS5CWI3` (Android 12, 2023-08-01 security patch). One ROM covers every
+model below.
 
-> **Status: experimental.** A contributor built the full ROM with this tree, but it
-> has not been booted on a device yet. See [Verification](#verification) for what
-> has been checked.
+> **Status: experimental.** The ROM boots to the setup wizard on a Galaxy A01, but
+> the picture can disappear while the backlight stays on. A kernel fix is being
+> tested. The other models have not been tested on a device. See
+> [Verification](#verification) for what has been checked.
+
+## Supported models
+
+| Model | Codename | Checked against its official firmware |
+|---|---|---|
+| Galaxy A01 SM-A015M, SM-A015M/DS | `a01q` | Yes, Android 12; it is the base of this tree |
+| Galaxy A01 SM-A015F, SM-A015F/DS | `a01q` | Device tree only, Android 12 |
+| Galaxy A01 SM-A015G, SM-A015G/DS | `a01q` | No, support is inferred from the A015M and A015F |
+| Galaxy M01 SM-M015F, SM-M015F/DS | `m01q` | No, support is inferred from the M015G |
+| Galaxy M01 SM-M015G, SM-M015G/DS | `m01q` | Device tree, firmware files and configuration, Android 10 and 11 |
+
+What the comparison found:
+
+- The A015M, A015F and M015G describe the same hardware: once merged with the
+  kernel's DTB, their official DTBOs have the same content.
+- 59 of the 60 firmware files in the A015M vendor image are identical on the
+  M015G. The other one is not used by this tree.
+- The boot image addresses and DTB IDs are the same.
+
+What changes between models is set at boot, with no build option:
+
+| Difference | How it is handled |
+|---|---|
+| Model and codename | `libinit/init_a01q.cpp`, from the model reported by the bootloader |
+| Battery (M01: 3900 mAh instead of 2920 mAh in the stock power profile) | `rro_overlays/A01QOverlayM01` |
+| One or two SIM slots | Samsung's `sim_config` reads it from the phone's own `efs` |
+| More than 2 GB of RAM | Larger app memory limits, from the stock M01 |
+
+The US models (SM-A015U, SM-A015V, SM-A015AZ and similar) are **not** supported.
 
 | | |
 |---|---|
 | SoC | Snapdragon 439 (SDM439, `msm8937` platform), Adreno 505 |
-| RAM / storage | 2 GB / 32 GB |
+| RAM / storage | 2 GB or 3 GB / 16 GB or 32 GB, depending on the model |
 | Display | 5.7", 720×1520, 320 dpi |
 | Kernel | 64-bit 4.19 (stock uses 4.9, also arm64, with a 32-bit userspace) |
 
@@ -45,7 +76,9 @@ source build/envsetup.sh
 brunch a01q
 ```
 
-Samsung's files are extracted to `vendor/samsung/a01q`. Do not publish them.
+Use the **SM-A015M** firmware here whatever phone you have: the ROM is the same for
+all models. Samsung's files are extracted to `vendor/samsung/a01q`. Do not publish
+them.
 
 If you synced an earlier version of this tree, copy `local_manifests/a01q.xml`
 again and run `repo sync --force-sync --force-checkout kernel/samsung/a01q`.
@@ -53,7 +86,7 @@ This discards patches applied to the kernel by hand; the fork already has them.
 
 ## Hardware variants
 
-The A01 shipped with different parts depending on the batch. The kernel detects
+These phones shipped with different parts depending on the batch. The kernel detects
 which ones are present, so there is no build option to set.
 
 | Part | Variants | How it is selected |
@@ -73,13 +106,17 @@ adb shell cat /sys/module/a01q_smartpa/parameters/type   # analog, aw, fs or tfa
 2. Back up `efs`, `sec_efs`, `modemst1`, `modemst2`, `fsg` and `persist`. They
    hold the IMEI and calibration data. Never share these files.
 3. Keep the full official firmware and Odin ready so you can go back.
-4. Update to firmware `A015MUBS5CWI3` first: the modem and DSP come from it.
+4. Update to the latest Android 12 firmware **for your exact model** first: the
+   modem and DSP come from it. On the SM-A015M that is `A015MUBS5CWI3`.
+5. **Never flash the bootloader, modem or full firmware of another model.** The ROM
+   zip does not touch these partitions, and each phone must keep its own.
 
 For the first install, flash `recovery.img` and `vbmeta.img` with Odin, boot into
 recovery, format data and install the zip with `adb sideload`.
 
 An [OrangeFox recovery tree](https://github.com/zanfss0/android_device_samsung_a01q-orangefox)
-for this phone is also available. It has not been tested on a device either.
+for this phone is also available. It runs on
+an A01; the tested build showed the wrong battery level and time.
 
 ## Known limitations
 
@@ -94,6 +131,8 @@ for this phone is also available. It has not been tested on a device either.
   [Troubleshooting](#troubleshooting).
 - **No thermal HAL or LiveDisplay.** The stock `thermal-engine` still manages
   temperature.
+- **Speaker tuning is the A01's on every model.** The M01 has its own audio
+  calibration files, which this tree does not use.
 - Per-frequency power figures in `power_profile.xml` are estimates.
 
 ## Troubleshooting
@@ -125,7 +164,8 @@ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 Done:
 
-- full LineageOS 24.0 build, by a contributor;
+- full LineageOS 24.0 build, by a contributor, before the other models were added;
+- first boot on a Galaxy A01, up to the setup wizard;
 - full kernel build with both touch drivers and all three smart amplifiers;
 - kernel size checked against the load addresses hard-coded in the stock
   bootloader: it does not overlap the DTB or the ramdisk;
@@ -135,12 +175,14 @@ Done:
   the blobs were compared with the official policy;
 - all 9 overlays in the official DTBO apply on top of the new DTB;
 - `setup-vendor.sh` run against the official firmware;
+- model detection run on a PC with simulated values for each model;
 - blob symbols checked against the Android 17 libraries;
 - the tree's C++ code (radio, sensors, lights) compiles against the Android 17
   headers;
 - module names compared with the repositories used in the build.
 
-Pending: the first boot and testing every feature on a device.
+Pending: a full build with the multi-model changes, a boot on any model other than
+the A01 above, and testing every feature on a device.
 
 ## Credits
 

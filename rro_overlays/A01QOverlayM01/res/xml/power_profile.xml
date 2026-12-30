@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Igual ao overlay/frameworks/base/core/res/res/xml/power_profile.xml, menos a
+     capacidade: a stock do M01 (SM-M015G) usa 3900. Um overlay troca o arquivo
+     inteiro, entao os outros valores precisam ser repetidos aqui. -->
+<device name="Android">
+    <item name="battery.capacity">3900</item>
+    <item name="screen.on.display0">63</item>
+    <item name="screen.full.display0">261</item>
+    <item name="ambient.on.display0">63</item>
+
+    <item name="cpu.suspend">5</item>
+    <item name="cpu.idle">3.6</item>
+    <item name="cpu.active">2.55</item>
+    <array name="cpu.clusters.cores">
+        <value>4</value>
+        <value>4</value>
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>960000</value>
+        <value>1305600</value>
+        <value>1497600</value>
+        <value>1708800</value>
+        <value>1958400</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>36</value>
+        <value>54</value>
+        <value>66</value>
+        <value>82</value>
+        <value>112</value>
+    </array>
+    <array name="cpu.core_speeds.cluster1">
+        <value>768000</value>
+        <value>998400</value>
+        <value>1171200</value>
+        <value>1305600</value>
+        <value>1459200</value>
+    </array>
+    <array name="cpu.core_power.cluster1">
+        <value>20</value>
+        <value>28</value>
+        <value>35</value>
+        <value>42</value>
+        <value>52</value>
+    </array>
+
+    <item name="bluetooth.active">56</item>
+    <item name="bluetooth.on">1.1</item>
+    <item name="wifi.on">0.5</item>
+    <item name="wifi.active">160</item>
+    <item name="wifi.scan">13.5</item>
+    <item name="audio">10</item>
+    <item name="video">48</item>
+    <item name="camera.flashlight">350</item>
+    <item name="camera.avg">480</item>
+    <item name="gps.on">36.2</item>
+    <item name="radio.active">60</item>
+    <item name="radio.scanning">1.8</item>
+    <array name="radio.on">
+        <value>6</value>
+        <value>5</value>
+        <value>4</value>
+        <value>3</value>
+        <value>3</value>
+    </array>
+</device>

@@ -40,6 +40,10 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
+# Galaxy M01: bateria maior
+PRODUCT_PACKAGES += \
+    A01QOverlayM01
+
 # Recursos de hardware
 PRODUCT_COPY_FILES += \
     $(foreach f, \
@@ -242,7 +246,9 @@ PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti \
     libvndfwk_detect_jni.qti.vendor
 
-# Inicializacao
+# Inicializacao: o init identifica o modelo (A015M/F/G, M015F/G) pelo bootloader
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_a01q)
+
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \

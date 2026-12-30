@@ -10,6 +10,7 @@
 #include "Radio15.h"
 
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 #include <libradiocompat/CallbackManager.h>
@@ -28,8 +29,6 @@
 namespace android::hardware::radio::a01q {
 
 namespace {
-
-constexpr const char* kSlots[] = {"slot1", "slot2"};
 
 std::vector<std::shared_ptr<ndk::ICInterface>> gPublishedHals;
 
@@ -102,7 +101,12 @@ int main() {
     android::base::SetDefaultTag("radio-a01q");
 
     publishRadioConfig();
-    for (const char* slot : kSlots) publishRadio(slot);
+    publishRadio("slot1");
+    // Num modelo de um chip o segundo rild fica parado, e esperar por ele
+    // impediria o primeiro de funcionar
+    if (android::base::GetIntProperty("ro.vendor.multisim.simslotcount", 2) > 1) {
+        publishRadio("slot2");
+    }
 
     ABinderProcess_joinThreadPool();
     LOG(FATAL) << "A ponte de radio parou";

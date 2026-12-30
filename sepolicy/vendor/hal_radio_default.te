@@ -1,0 +1,2 @@
+# A ponte de radio consulta quantos chips o aparelho tem
+get_prop(hal_radio_default, vendor_radio_prop)

@@ -28,7 +28,7 @@ BOARD_USES_QCOM_HARDWARE := true
 TARGET_ENFORCES_QSSI := true
 # librmnetctl vem da stock, da mesma versao que a libsec-ril espera
 USE_DEVICE_SPECIFIC_DATASERVICES := true
-TARGET_OTA_ASSERT_DEVICE := a01q,a01qub
+TARGET_OTA_ASSERT_DEVICE := a01q,a01qub,m01q
 
 # Blobs vindos da stock sao copiados junto dos fontes equivalentes
 BUILD_BROKEN_DUP_RULES := true
