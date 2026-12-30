@@ -1,3 +1,8 @@
+# Ponto de montagem e links da raiz (BOARD_ROOT_EXTRA_*)
+/carrier                                                     u:object_r:rootfs:s0
+/firmware                                                    u:object_r:rootfs:s0
+/persist                                                     u:object_r:rootfs:s0
+
 # Dados unicos do aparelho (IMEI, MAC)
 /mnt/vendor/efs(/.*)?                                                        u:object_r:efs_file:s0
 /efs/Battery(/.*)?                                           u:object_r:battery_efs_file:s0
@@ -148,6 +153,7 @@
 
 # RIL da Samsung
 /(vendor|system/vendor)/bin/secril_config_svc                                u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/wcnss_service_a01q                               u:object_r:wcnss_service_exec:s0
 /data/vendor/secradio(/.*)?                                                  u:object_r:vendor_radio_data_file:s0
 
 /data/vendor/log(/.*)?                                                       u:object_r:vendor_samsung_log_file:s0

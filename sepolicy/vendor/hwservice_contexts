@@ -5,3 +5,4 @@ vendor.samsung.hardware.radio.channel::ISehChannel       u:object_r:hal_telephon
 
 # GPS
 vendor.samsung.hardware.gnss::ISehGnss                   u:object_r:hal_gnss_hwservice:s0
+lineage.frameworks.displayservice::IDisplayService u:object_r:fwk_display_hwservice:s0

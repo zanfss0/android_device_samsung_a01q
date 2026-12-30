@@ -40,3 +40,6 @@ type wifi_efs_file, file_type, samsung_efs_type;
 # init.a01q.radio.rc e init.qcom.rc: mkdir, copy, chown e chmod
 allow vendor_init { efs_file bluetooth_efs_file samsung_efs_type }:dir { getattr search open read setattr };
 allow vendor_init { efs_file bluetooth_efs_file samsung_efs_type }:file { getattr setattr };
+
+# fstab.qcom monta sec_efs em /efs
+allow init efs_file:dir mounton;
