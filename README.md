@@ -3,8 +3,9 @@
 Standalone 64-bit device tree for the **SM-A015M / SM-A015M/DS**, built from the
 official firmware `A015MUBS5CWI3` (Android 12, 2023-08-01 security patch).
 
-> **Status: experimental.** No ROM has been built or booted on a device with
-> this tree yet. See [Verification](#verification) for what has been checked.
+> **Status: experimental.** A contributor built the full ROM with this tree, but it
+> has not been booted on a device yet. See [Verification](#verification) for what
+> has been checked.
 
 | | |
 |---|---|
@@ -124,6 +125,7 @@ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 Done:
 
+- full LineageOS 24.0 build, by a contributor;
 - full kernel build with both touch drivers and all three smart amplifiers;
 - kernel size checked against the load addresses hard-coded in the stock
   bootloader: it does not overlap the DTB or the ramdisk;
@@ -138,7 +140,7 @@ Done:
   headers;
 - module names compared with the repositories used in the build.
 
-Pending: a full ROM build, the first boot and testing every feature on a device.
+Pending: the first boot and testing every feature on a device.
 
 ## Credits
 
